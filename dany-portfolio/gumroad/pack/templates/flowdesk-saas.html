@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowdesk — The inbox your support team actually enjoys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#ffffff;--soft:#f5f6fb;--ink:#0f1222;--muted:#5d6280;--line:#e5e7f0;--brand:#5b5bf6;--brand2:#9b6bff;--ok:#16a34a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+  .logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}
+  .logo span{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-size:15px}
+  nav ul{display:flex;gap:30px;list-style:none;font-size:15px;font-weight:500;color:var(--muted)}
+  nav ul a:hover{color:var(--ink)}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;transition:.2s;border:0;cursor:pointer}
+  .btn-brand{background:var(--brand);color:#fff;box-shadow:0 8px 20px -8px rgba(91,91,246,.7)}
+  .btn-brand:hover{background:#4747e0}
+  .btn-soft{background:var(--soft);color:var(--ink)}
+  .hero{text-align:center;padding:64px 0 40px;position:relative}
+  .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);padding:6px 14px 6px 6px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+  .pill b{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:3px 10px;border-radius:999px;font-size:12px}
+  .hero h1{font-size:clamp(40px,6.4vw,72px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:24px auto 20px;max-width:860px}
+  .grad{background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:19px;color:var(--muted);max-width:600px;margin:0 auto 32px}
+  .hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero small{display:block;margin-top:14px;color:var(--muted);font-size:13px}
+  .app{margin:56px auto 0;max-width:980px;border-radius:18px;border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(15,18,34,.25);overflow:hidden;text-align:left;background:#fff}
+  .app-bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+  .app-bar i{width:11px;height:11px;border-radius:50%;background:#dcdfea}
+  .app-body{display:grid;grid-template-columns:190px 300px 1fr;min-height:340px;font-size:13px}
+  .side{border-right:1px solid var(--line);padding:16px;background:#fbfbfe}
+  .side div{padding:8px 10px;border-radius:8px;color:var(--muted);display:flex;justify-content:space-between}
+  .side .on{background:#ecebff;color:var(--brand);font-weight:700}
+  .list{border-right:1px solid var(--line)}
+  .t{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .t.on{background:#f7f7ff;box-shadow:inset 3px 0 0 var(--brand)}
+  .t b{display:block}
+  .t span{color:var(--muted)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:6px}
+  .conv{padding:20px;display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:80%;padding:12px 14px;border-radius:12px;background:var(--soft)}
+  .msg.me{align-self:flex-end;background:var(--brand);color:#fff}
+  .ai{border:1px dashed var(--brand2);background:#f8f4ff;border-radius:12px;padding:12px 14px;color:#5b3fb8}
+  .ai b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+  .logos{padding:48px 0;text-align:center;color:var(--muted);font-size:14px}
+  .logos div{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:18px;font-weight:800;font-size:22px;color:#b4b7cc;letter-spacing:-.02em}
+  section{padding:96px 0}
+  .head{text-align:center;max-width:640px;margin:0 auto 56px}
+  .eyebrow{color:var(--brand);font-weight:700;font-size:14px}
+  .head h2{font-size:clamp(32px,4vw,46px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px}
+  .head p{color:var(--muted);font-size:17px}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .f{border:1px solid var(--line);border-radius:16px;padding:28px;transition:.25s;background:#fff}
+  .f:hover{border-color:#c9c9ff;box-shadow:0 20px 40px -24px rgba(91,91,246,.5)}
+  .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:18px;background:#ecebff}
+  .f h3{font-size:19px;margin-bottom:8px}
+  .f p{color:var(--muted);font-size:15px}
+  .metrics{background:var(--ink);color:#fff;border-radius:24px;padding:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+  .metrics b{font-size:52px;font-weight:800;letter-spacing:-.03em;display:block}
+  .metrics span{color:#a6a9c7}
+  .faq{max-width:760px;margin:0 auto}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+  summary::after{content:"+";color:var(--brand);font-size:22px;line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{color:var(--muted);margin-top:10px}
+  .final{text-align:center;background:linear-gradient(135deg,#eeeeff,#f6efff);border-radius:24px;padding:72px 24px}
+  .final h2{font-size:clamp(32px,4.5vw,50px);letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+  .final p{color:var(--muted);margin-bottom:28px}
+  footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:80px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media (max-width:900px){nav ul{display:none}.app-body{grid-template-columns:1fr}.side,.list{display:none}.features,.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a class="logo" href="#"><span>✦</span>Flowdesk</a>
+    <ul><li><a href="#features">Features</a></li><li><a href="#results">Customers</a></li><li><a href="#faq">FAQ</a></li></ul>
+    <div style="display:flex;gap:8px"><a class="btn btn-soft" href="#">Log in</a><a class="btn btn-brand" href="#start">Start free</a></div></nav>
+  <header class="hero">
+    <span class="pill"><b>New</b> AI reply drafts now in every plan →</span>
+    <h1>The support inbox your team <span class="grad">actually enjoys</span></h1>
+    <p>Flowdesk brings email, chat and social DMs into one calm, shared inbox. AI drafts the routine replies so your team can spend its time on the tricky ones.</p>
+    <div class="ctas"><a class="btn btn-brand" href="#start">Start 14-day free trial</a><a class="btn btn-soft" href="#features">See how it works</a></div>
+    <small>No credit card required · Setup in 5 minutes</small>
+    <div class="app">
+      <div class="app-bar"><i></i><i></i><i></i></div>
+      <div class="app-body">
+        <div class="side"><div class="on">Inbox <span>24</span></div><div>Mine <span>8</span></div><div>Unassigned <span>5</span></div><div>Snoozed</div><div>Resolved</div></div>
+        <div class="list">
+          <div class="t on"><b>Order #4821 hasn't arrived</b><span>Hi! It's been 9 days and…</span><br><span class="tag" style="background:#fff1e6;color:#c2410c">Shipping</span></div>
+          <div class="t"><b>Can I change my plan?</b><span>We're growing fast and…</span><br><span class="tag" style="background:#ecebff;color:var(--brand)">Billing</span></div>
+          <div class="t"><b>Love the new update!</b><span>Just wanted to say…</span><br><span class="tag" style="background:#e8f8ee;color:var(--ok)">Feedback</span></div>
+        </div>
+        <div class="conv">
+          <div class="msg">Hi! My order #4821 still hasn't arrived after 9 days. Can you check?</div>
+          <div class="ai"><b>✦ AI draft · 96% confident</b>Hi Priya, so sorry about the wait! Your parcel is held at the regional depot and is out for delivery tomorrow. I've added free express shipping to your next order.</div>
+          <div class="msg me">Sending now, thanks Flowdesk 🙌</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="logos">Trusted by fast-growing teams<div><span>northwind</span><span>lumen.</span><span>Acme Co</span><span>parcelly</span><span>Brightr</span></div></div>
+</div>
+<section id="features" style="background:var(--soft)"><div class="wrap">
+  <div class="head"><div class="eyebrow">Features</div><h2>Everything you need, nothing you don't</h2><p>We built the tools support teams kept asking for, and left out the clutter.</p></div>
+  <div class="features">
+    <div class="f"><div class="ic">📥</div><h3>One shared inbox</h3><p>Email, live chat, Instagram and WhatsApp in a single queue, with collision detection so two people never answer the same ticket.</p></div>
+    <div class="f"><div class="ic">✦</div><h3>AI reply drafts</h3><p>Drafts written in your brand voice from your help docs. You review it, edit if needed, and send.</p></div>
+    <div class="f"><div class="ic">⚡</div><h3>Smart routing</h3><p>Tickets are sorted by topic, language and urgency, then sent to the right person automatically.</p></div>
+    <div class="f"><div class="ic">📊</div><h3>Live reporting</h3><p>Response times, CSAT and workload on one dashboard, with no exporting to spreadsheets.</p></div>
+    <div class="f"><div class="ic">🔌</div><h3>50+ integrations</h3><p>Shopify, Stripe, Slack and HubSpot. Customer context appears right beside each conversation.</p></div>
+    <div class="f"><div class="ic">🔒</div><h3>Secure by default</h3><p>SSO, role permissions and EU data hosting, with GDPR covered out of the box.</p></div>
+  </div>
+</div></section>
+<section id="results"><div class="wrap">
+  <div class="metrics"><div><b>-62%</b><span>first response time</span></div><div><b>3.4×</b><span>tickets per agent</span></div><div><b>4.8/5</b><span>average CSAT</span></div></div>
+  <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:14px">Average results reported by our customers.</p>
+</div></section>
+<section id="faq" style="padding-top:20px"><div class="wrap">
+  <div class="head"><div class="eyebrow">FAQ</div><h2>Questions, answered</h2></div>
+  <div class="faq">
+    <details open><summary>How long does setup take?</summary><p>Most teams connect their email and chat in under 5 minutes, and we import your past tickets for you.</p></details>
+    <details><summary>Does the AI send replies on its own?</summary><p>Only if you turn that on. By default every AI draft waits for a person to review it.</p></details>
+    <details><summary>Can I cancel anytime?</summary><p>Yes. Plans are monthly, and you can export all your data with one click.</p></details>
+    <details><summary>Do you offer discounts for startups?</summary><p>Teams under 10 people with less than $1M in funding get 50% off their first year.</p></details>
+  </div>
+</div></section>
+<div class="wrap" id="start"><div class="final"><h2>Give your team its calm back</h2><p>Try Flowdesk free for 14 days. No credit card, no sales call.</p><a class="btn btn-brand" href="#">Start free trial</a></div></div>
+<footer><div class="wrap"><span>© Flowdesk</span><span>Designed &amp; built by Dany</span></div></footer>
+</body>
+</html>

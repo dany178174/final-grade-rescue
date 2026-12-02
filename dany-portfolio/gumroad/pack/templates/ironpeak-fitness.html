@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ironpeak Fitness — Train harder. Recover smarter.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0d0f;--panel:#14171b;--line:#252a31;--text:#f2f4f5;--muted:#8a939c;--volt:#c6ff3d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .logo{font-family:"Archivo Black";font-size:22px;letter-spacing:.02em}
+  .logo i{color:var(--volt);font-style:normal}
+  nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  nav ul a:hover{color:var(--volt)}
+  .btn{display:inline-block;padding:15px 28px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em;border-radius:6px;transition:.2s;cursor:pointer;border:0}
+  .btn-volt{background:var(--volt);color:#000}
+  .btn-volt:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--volt)}
+  .btn-ghost{border:1.5px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--volt);color:var(--volt)}
+  .hero{position:relative;padding:72px 0 110px;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-180px;top:-60px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(198,255,61,.22),transparent 65%)}
+  .hero h1{font-size:clamp(56px,10vw,132px);position:relative}
+  .hero h1 .o{-webkit-text-stroke:2px var(--text);color:transparent}
+  .hero h1 .v{color:var(--volt)}
+  .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:40px;flex-wrap:wrap;position:relative}
+  .hero-row p{max-width:440px;color:var(--muted);font-size:18px}
+  .stats{display:flex;gap:40px}
+  .stats b{font-family:"Archivo Black";font-size:40px;display:block;color:var(--volt)}
+  .stats small{color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.1em}
+  .ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+  .ticker div{display:inline-block;animation:slide 26s linear infinite;font-family:"Archivo Black";font-size:22px;text-transform:uppercase;color:var(--muted)}
+  .ticker span{color:var(--volt);margin:0 22px}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  section{padding:100px 0}
+  .label{color:var(--volt);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;gap:24px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(38px,5vw,64px);margin-top:10px}
+  .sec-head p{color:var(--muted);max-width:380px}
+  .programs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .prog{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 24px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
+  .prog:hover{border-color:var(--volt);transform:translateY(-4px)}
+  .prog .n{font-family:"Archivo Black";color:var(--line);font-size:48px}
+  .prog:hover .n{color:var(--volt)}
+  .prog h3{font-size:24px;margin-bottom:10px}
+  .prog p{color:var(--muted);font-size:15px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .coach-art{aspect-ratio:4/5;border-radius:16px;background:linear-gradient(180deg,transparent 55%,rgba(11,13,15,.9)),repeating-linear-gradient(90deg,#1b1f24 0 2px,transparent 2px 40px),linear-gradient(135deg,#2a3038,#14171b);position:relative;border:1px solid var(--line)}
+  .coach-art .tag{position:absolute;left:24px;bottom:24px}
+  .coach-art .tag b{font-family:"Archivo Black";font-size:28px;display:block;text-transform:uppercase}
+  .coach-art .tag span{color:var(--volt);font-size:14px;font-weight:600}
+  .checks{list-style:none;margin:28px 0 36px}
+  .checks li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center}
+  .checks li::before{content:"✓";width:26px;height:26px;border-radius:50%;background:var(--volt);color:#000;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 30px}
+  .plan.hot{border:2px solid var(--volt);position:relative}
+  .plan.hot::before{content:"Most popular";position:absolute;top:-13px;left:30px;background:var(--volt);color:#000;font-size:12px;font-weight:700;text-transform:uppercase;padding:4px 12px;border-radius:4px;letter-spacing:.06em}
+  .plan h3{font-size:22px}
+  .price{font-family:"Archivo Black";font-size:54px;margin:18px 0 4px}
+  .price small{font-family:Inter;font-size:16px;color:var(--muted)}
+  .plan ul{list-style:none;margin:22px 0 30px;color:var(--muted);font-size:15px}
+  .plan li{padding:8px 0}
+  .plan li::before{content:"→ ";color:var(--volt)}
+  .plan .btn{width:100%;text-align:center}
+  .cta{background:var(--volt);color:#000;border-radius:20px;padding:72px 48px;text-align:center}
+  .cta h2{font-size:clamp(40px,6vw,76px)}
+  .cta p{font-size:18px;margin:18px auto 30px;max-width:520px}
+  .cta .btn{background:#000;color:var(--volt)}
+  footer{padding:40px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media (max-width:900px){nav ul{display:none}.programs{grid-template-columns:1fr 1fr}.split,.pricing{grid-template-columns:1fr}.stats{gap:24px}}
+  @media (max-width:560px){.programs{grid-template-columns:1fr}.cta{padding:48px 24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a class="logo" href="#">IRON<i>PEAK</i></a>
+    <ul><li><a href="#programs">Programs</a></li><li><a href="#coaching">Coaching</a></li><li><a href="#pricing">Pricing</a></li></ul>
+    <a class="btn btn-volt" href="#pricing">Free trial</a></nav>
+  <header class="hero">
+    <h1>Train <span class="o">harder.</span><br>Recover <span class="v">smarter.</span></h1>
+    <div class="hero-row">
+      <p>Strength, conditioning and recovery under one roof, with coaches who track every rep and adjust your program every week.</p>
+      <div class="stats"><div><b>24/7</b><small>Access</small></div><div><b>40+</b><small>Weekly classes</small></div><div><b>12</b><small>Certified coaches</small></div></div>
+    </div>
+    <div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap;position:relative"><a class="btn btn-volt" href="#pricing">Start 7-day free trial</a><a class="btn btn-ghost" href="#programs">Explore programs</a></div>
+  </header>
+</div>
+<div class="ticker"><div>Strength<span>✦</span>HIIT<span>✦</span>Mobility<span>✦</span>Boxing<span>✦</span>Recovery lab<span>✦</span>Nutrition<span>✦</span>Strength<span>✦</span>HIIT<span>✦</span>Mobility<span>✦</span>Boxing<span>✦</span>Recovery lab<span>✦</span>Nutrition<span>✦</span></div></div>
+<section id="programs"><div class="wrap">
+  <div class="sec-head"><div><div class="label">Programs</div><h2>Built for every<br>kind of athlete</h2></div><p>Whether it's your first deadlift or your tenth marathon, there's a track designed for where you are now.</p></div>
+  <div class="programs">
+    <div class="prog"><div class="n">01</div><div><h3>Strength</h3><p>Progressive barbell programming with form checks from a coach on every session.</p></div></div>
+    <div class="prog"><div class="n">02</div><div><h3>Conditioning</h3><p>45-minute HIIT and engine sessions. Heart-rate tracked on the big screen.</p></div></div>
+    <div class="prog"><div class="n">03</div><div><h3>Boxing</h3><p>Pads, bags and footwork drills. Great cardio, even better stress relief.</p></div></div>
+    <div class="prog"><div class="n">04</div><div><h3>Recovery</h3><p>Sauna, cold plunge and guided mobility, included with every membership.</p></div></div>
+  </div>
+</div></section>
+<section id="coaching" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap split">
+  <div class="coach-art"><div class="tag"><b>Coach Alex Moreno</b><span>Head of Strength · CSCS</span></div></div>
+  <div><div class="label">1:1 Coaching</div><h2 style="font-size:clamp(38px,5vw,60px);margin-top:10px">Your plan.<br>Your pace.</h2>
+    <ul class="checks"><li>An assessment and goal-setting session in your first week</li><li>A personal program, updated in the app every week</li><li>Monthly body composition scans</li><li>Direct chat with your coach, 7 days a week</li></ul>
+    <a class="btn btn-volt" href="#pricing">Book a free assessment</a></div>
+</div></section>
+<section id="pricing"><div class="wrap">
+  <div class="sec-head"><div><div class="label">Membership</div><h2>Simple pricing</h2></div><p>No joining fee, and you can cancel anytime. Every plan starts with a 7-day free trial.</p></div>
+  <div class="pricing">
+    <div class="plan"><h3>Open Gym</h3><div class="price">$39<small>/month</small></div><ul><li>24/7 gym access</li><li>Recovery lab</li><li>Ironpeak app</li></ul><a class="btn btn-ghost" href="#">Start trial</a></div>
+    <div class="plan hot"><h3>Unlimited</h3><div class="price">$79<small>/month</small></div><ul><li>Everything in Open Gym</li><li>Unlimited classes</li><li>Quarterly body scans</li><li>Guest passes ×2 per month</li></ul><a class="btn btn-volt" href="#">Start trial</a></div>
+    <div class="plan"><h3>Coached</h3><div class="price">$189<small>/month</small></div><ul><li>Everything in Unlimited</li><li>1:1 personal program</li><li>Weekly coach check-ins</li><li>Nutrition plan</li></ul><a class="btn btn-ghost" href="#">Book assessment</a></div>
+  </div>
+</div></section>
+<div class="wrap" style="padding-bottom:80px"><div class="cta"><h2>Your first week is on us</h2><p>Come in, try any class and meet the coaches. You won't need a card to start.</p><a class="btn" href="#pricing">Claim free trial</a></div></div>
+<footer><div class="wrap"><span>© Ironpeak Fitness</span><span>Designed &amp; built by Dany</span></div></footer>
+</body>
+</html>
