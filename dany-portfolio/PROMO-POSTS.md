@@ -123,3 +123,26 @@ Feedback very welcome 🙏
 | Ngày 7 | Bài nhắc "last day for 30% off" trên X/Threads |
 
 Sau 3–4 ngày, nhờ Claude kiểm tra số lượt xem và lượt bán trên Gumroad để biết nơi nào hiệu quả và nên tập trung vào đâu.
+
+---
+
+## 6. Pinterest (bạn tự đăng, ảnh đã có sẵn)
+
+**Chuẩn bị (5 phút, làm 1 lần):**
+1. Tạo tài khoản **Pinterest Business** (miễn phí) hoặc chuyển tài khoản cá nhân sang Business.
+2. Tạo một board tên **"Website Templates & Landing Page Design"**.
+
+**Ảnh pin** nằm trong `gumroad/pins/` (khổ 1000×1500, đúng tỉ lệ Pinterest khuyên dùng):
+
+| Ảnh | Title | Description |
+|---|---|---|
+| `pin-cafe.png` | Cozy Coffee Shop Website Template: Responsive HTML Landing Page | Warm, editorial landing page template for cafés, bakeries and local shops. It includes a menu section, brand story, opening hours and newsletter signup. It's a single HTML file, so you can edit it in minutes with no coding tools and publish free on Netlify. #websitetemplate #cafewebsite #landingpage #webdesign #smallbusiness |
+| `pin-gym.png` | Bold Fitness Gym Website Template: Dark Landing Page Design | High-energy dark landing page for gyms, personal trainers and sports clubs, with a programs section, coaching, 3-tier membership pricing and a free-trial call to action. It's responsive HTML that's easy to customise. #gymwebsite #fitnessbusiness #landingpage #webdesign #websitetemplate |
+| `pin-saas.png` | Clean SaaS Startup Landing Page Template: Modern HTML Website | Minimal, modern landing page for SaaS products, apps and startups, with an app mockup, features grid, metrics and FAQ. It's a single HTML file, fully responsive, and comes with a commercial license. #saas #startup #landingpage #uidesign #websitetemplate |
+
+**Destination link** (link khi bấm vào pin): https://dungletien.gumroad.com/l/eevlku
+
+**Mẹo:**
+- Pinterest hoạt động như một **công cụ tìm kiếm**, nên một pin có thể mang lại lượt xem trong nhiều tháng. Bạn sẽ không thấy kết quả ngay trong vài ngày đầu.
+- Đăng đều: mỗi ngày 1 pin. Sau 1–2 tuần, nhờ Claude làm thêm ảnh pin mới (màu khác, chụp phần khác của trang) với cùng link.
+- Đừng dùng link có mã giảm giá cho pin, vì pin sống lâu hơn mã giảm giá rất nhiều.
