@@ -1,0 +1,110 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;background:#111113;color:#fff;position:relative}
+.scene{position:absolute;inset:0;opacity:0}
+#bg{position:absolute;inset:0;background:#111113}
+.glow{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(40px);opacity:.5}
+/* intro */
+.kick{position:absolute;left:90px;top:620px;font-weight:800;font-size:40px;letter-spacing:.08em;color:#ff5a36}
+.big{position:absolute;left:90px;top:700px;font-weight:900;font-size:150px;line-height:1;letter-spacing:-.05em}
+.big span{display:inline-block}
+/* template scenes */
+.label{position:absolute;left:0;right:0;top:120px;text-align:center}
+.label .chip{display:inline-block;font-weight:800;font-size:36px;padding:12px 30px;border-radius:999px;letter-spacing:.06em}
+.label h2{font-weight:900;font-size:96px;letter-spacing:-.045em;margin-top:26px;line-height:1}
+.phone{position:absolute;left:170px;top:470px;width:740px;height:1520px;border-radius:90px;background:#0a0a0a;padding:22px;box-shadow:0 60px 120px rgba(0,0,0,.55);border:3px solid rgba(160,160,160,.3)}
+.screen{width:100%;height:100%;border-radius:70px;overflow:hidden;position:relative;background:#fff}
+.screen iframe{position:absolute;left:0;top:0;width:390px;height:6000px;border:0;transform-origin:0 0;pointer-events:none}
+/* features */
+.feat{position:absolute;left:90px;top:520px}
+.feat h2{font-weight:900;font-size:110px;letter-spacing:-.05em;line-height:1;margin-bottom:70px}
+.row{display:flex;align-items:center;gap:34px;font-size:60px;font-weight:800;margin-bottom:46px;letter-spacing:-.02em}
+.tick{width:84px;height:84px;border-radius:50%;background:#ff5a36;display:grid;place-items:center;font-size:48px;flex:none}
+/* cta */
+.cta{position:absolute;left:0;right:0;top:520px;text-align:center}
+.cta .price{font-weight:900;font-size:220px;letter-spacing:-.06em;line-height:1}
+.cta .price s{font-size:110px;color:#71717a;margin-right:24px}
+.cta .code{display:inline-block;margin-top:50px;font-weight:900;font-size:72px;background:#ff5a36;padding:22px 50px;border-radius:24px;letter-spacing:.04em}
+.cta p{font-size:52px;font-weight:700;margin-top:40px;color:#d4d4d8}
+.cta .link{margin-top:120px;font-size:64px;font-weight:900}
+.cta .link span{display:inline-block}
+.bar{position:absolute;left:0;bottom:0;height:12px;background:#ff5a36}
+</style></head><body>
+<div id="bg"><div class="glow" id="g1" style="background:#ff5a36;left:-600px;top:-500px"></div><div class="glow" id="g2" style="background:#5b5bf6;right:-700px;bottom:-600px"></div></div>
+
+<div class="scene" id="s0">
+  <div class="kick" id="kick">3 LANDING PAGE TEMPLATES</div>
+  <div class="big"><span class="w">Launch</span> <span class="w">a</span><br><span class="w">website</span><br><span class="w">in</span> <span class="w" style="color:#ff5a36">2&nbsp;min.</span></div>
+</div>
+
+<div class="scene" id="s1"><div class="label"><span class="chip" style="background:#d9692e">☕ CAFÉ</span><h2>Cozy & editorial</h2></div>
+  <div class="phone"><div class="screen"><iframe src="../pack/templates/ember-oak-coffee.html"></iframe></div></div></div>
+<div class="scene" id="s2"><div class="label"><span class="chip" style="background:#c6ff3d;color:#000">💪 GYM</span><h2>Bold & high-energy</h2></div>
+  <div class="phone"><div class="screen"><iframe src="../pack/templates/ironpeak-fitness.html"></iframe></div></div></div>
+<div class="scene" id="s3"><div class="label"><span class="chip" style="background:#5b5bf6">🚀 SAAS</span><h2 style="color:#0f1222">Clean &amp; modern</h2></div>
+  <div class="phone"><div class="screen"><iframe src="../pack/templates/flowdesk-saas.html"></iframe></div></div></div>
+
+<div class="scene" id="s4"><div class="feat"><h2>Everything<br>you need</h2>
+  <div class="row"><div class="tick">✓</div>Single HTML file</div>
+  <div class="row"><div class="tick">✓</div>Mobile responsive</div>
+  <div class="row"><div class="tick">✓</div>No coding tools</div>
+  <div class="row"><div class="tick">✓</div>Step-by-step guide</div>
+  <div class="row"><div class="tick">✓</div>Commercial license</div></div></div>
+
+<div class="scene" id="s5"><div class="cta">
+  <div class="price"><s>$12</s>$8.40</div>
+  <div class="code">CODE: LAUNCH30</div>
+  <p>30% off · this week only</p>
+  <div class="link"><span>🔗 Link in bio</span></div></div></div>
+<div class="bar" id="bar"></div>
+
+<script>
+const D=15;
+const S=[[0,2.6],[2.6,5.2],[5.2,7.8],[7.8,10.4],[10.4,12.6],[12.6,15]];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);           // ease-out cubic
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const scale=700/390;
+document.querySelectorAll('.screen iframe').forEach(f=>f.style.transform='scale('+scale+')');
+const bgs=['#111113','#2b1d14','#0b0d0f','#e9e9ff','#111113','#111113'];
+function hex(h){return[1,3,5].map(i=>parseInt(h.substr(i,2),16))}
+function mix(a,b,t){const x=hex(a),y=hex(b);return'rgb('+x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')+')'}
+window.render=function(t){
+  // background colour crossfade between scenes
+  let i=S.findIndex(([a,b])=>t>=a&&t<b);if(i<0)i=S.length-1;
+  const [a,b]=S[i];const into=t-a, left=b-t;
+  const prev=bgs[Math.max(0,i-1)];
+  document.getElementById('bg').style.background=mix(prev,bgs[i],eo(into/.4));
+  document.getElementById('g1').style.transform='translate('+(Math.sin(t*.6)*120)+'px,'+(Math.cos(t*.5)*90)+'px)';
+  document.getElementById('g2').style.transform='translate('+(Math.cos(t*.4)*120)+'px,'+(Math.sin(t*.7)*90)+'px)';
+  const showG = (i===0||i>=4)?.5:0; document.getElementById('g1').style.opacity=showG;document.getElementById('g2').style.opacity=showG;
+  S.forEach(([sa,sb],k)=>{
+    const el=document.getElementById('s'+k);
+    const fin=eo((t-sa)/.35), fout=eo((sb-t)/.3);
+    el.style.opacity=(t>=sa&&t<sb)?Math.min(fin, k===5?1:fout):0;
+  });
+  // scene 0: kicker + words pop
+  const k=document.getElementById('kick');k.style.transform='translateX('+(-80*(1-eo((t-.1)/.5)))+'px)';k.style.opacity=eo((t-.1)/.5);
+  document.querySelectorAll('#s0 .w').forEach((w,j)=>{const p=back((t-.35-j*.16)/.45);w.style.transform='translateY('+(90*(1-p))+'px) scale('+(.85+.15*p)+')';w.style.opacity=cl((t-.35-j*.16)/.25)});
+  // template scenes: phone rises, then page scrolls
+  [1,2,3].forEach(k=>{const [sa,sb]=S[k];const lt=t-sa;
+    const ph=document.querySelector('#s'+k+' .phone');ph.style.transform='translateY('+(260*(1-eo(lt/.6)))+'px) rotate('+((1-eo(lt/.6))*4)+'deg)';
+    const lab=document.querySelector('#s'+k+' .label');lab.style.transform='translateY('+(-40*(1-eo(lt/.5)))+'px)';
+    const fr=document.querySelector('#s'+k+' iframe');const sc=eio((lt-.55)/1.8)*1500;
+    fr.style.transform='translateY('+(-sc*scale)+'px) scale('+scale+')';});
+  // features: rows slide in
+  document.querySelectorAll('#s4 .row').forEach((r,j)=>{const p=back((t-S[4][0]-.25-j*.17)/.4);r.style.transform='translateX('+(-140*(1-p))+'px)';r.style.opacity=cl((t-S[4][0]-.25-j*.17)/.2)});
+  document.querySelector('#s4 h2').style.transform='translateY('+(-50*(1-eo((t-S[4][0])/.4)))+'px)';
+  // cta
+  const ct=t-S[5][0];
+  document.querySelector('.price').style.transform='scale('+(.6+.4*back(ct/.5))+')';
+  document.querySelector('.code').style.transform='scale('+back((ct-.35)/.45)+') rotate('+(-3*(1-eo((ct-.35)/.5)))+'deg)';document.querySelector('.code').style.opacity=cl((ct-.35)/.15);
+  document.querySelector('.cta p').style.opacity=eo((ct-.7)/.4);
+  const lk=document.querySelector('.link span');lk.style.opacity=eo((ct-1)/.3);lk.style.transform='scale('+(1+.06*Math.sin(Math.max(0,ct-1.3)*6))+')';
+  document.getElementById('bar').style.width=(t/D*100)+'%';
+};
+render(0);
+</script></body></html>
